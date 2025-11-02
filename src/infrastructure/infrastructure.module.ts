@@ -1,4 +1,5 @@
 import { Module, Provider } from '@nestjs/common';
+import { CqrsModule } from '@nestjs/cqrs';
 import { EVENT_PUBLISHER } from '../application/ports/event-publisher.port';
 import { COURSE_READ_REPOSITORY } from '../application/queries/ports/course-read.repository';
 import { PROGRESS_READ_REPOSITORY } from '../application/queries/ports/progress-read.repository';
@@ -32,6 +33,7 @@ const eventStoreProvider: Provider<EventStore> = {
 };
 
 @Module({
+  imports: [CqrsModule],
   providers: [
     DrizzleConnectionProvider,
     eventStoreProvider,
