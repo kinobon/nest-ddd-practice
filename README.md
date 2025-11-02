@@ -31,6 +31,43 @@
 $ pnpm install
 ```
 
+## Database Setup (Drizzle ORM + PostgreSQL)
+
+### Start PostgreSQL with Docker Compose
+
+```bash
+# Start PostgreSQL
+$ docker-compose up -d
+
+# Stop PostgreSQL
+$ docker-compose down
+
+# View PostgreSQL logs
+$ docker-compose logs postgres
+```
+
+### Configure Environment Variables
+
+Copy the example environment file:
+```bash
+$ cp .env.example .env
+```
+
+Then update `.env` with your database credentials if needed.
+
+### Database Migrations
+
+```bash
+# Generate migrations based on schema changes
+$ pnpm run db:generate
+
+# Run migrations
+$ pnpm run db:migrate
+
+# Open Drizzle Studio (visual DB management)
+$ pnpm run db:studio
+```
+
 ## Compile and run the project
 
 ```bash
